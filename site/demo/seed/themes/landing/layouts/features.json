@@ -1,0 +1,39 @@
+{
+  "id": "features",
+  "name": "Six features",
+  "root": {
+    "type": "rows",
+    "sizes": ["auto", "1fr"],
+    "gap": 32,
+    "children": [
+      { "type": "region", "id": "head", "name": "Heading" },
+      {
+        "type": "rows",
+        "sizes": ["1fr", "1fr"],
+        "gap": 24,
+        "children": [
+          {
+            "type": "columns",
+            "sizes": ["1fr", "1fr", "1fr"],
+            "gap": 24,
+            "children": [
+              { "type": "region", "id": "feature-1", "name": "Feature 1" },
+              { "type": "region", "id": "feature-2", "name": "Feature 2" },
+              { "type": "region", "id": "feature-3", "name": "Feature 3" }
+            ]
+          },
+          {
+            "type": "columns",
+            "sizes": ["1fr", "1fr", "1fr"],
+            "gap": 24,
+            "children": [
+              { "type": "region", "id": "feature-4", "name": "Feature 4" },
+              { "type": "region", "id": "feature-5", "name": "Feature 5" },
+              { "type": "region", "id": "feature-6", "name": "Feature 6" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

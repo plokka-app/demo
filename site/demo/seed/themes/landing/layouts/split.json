@@ -1,0 +1,14 @@
+{
+  "id": "split",
+  "name": "Text and example",
+  "root": {
+    "type": "columns",
+    "sizes": ["5fr", "6fr"],
+    "gap": 48,
+    "align": "start",
+    "children": [
+      { "type": "region", "id": "text", "name": "Text" },
+      { "type": "region", "id": "example", "name": "Example" }
+    ]
+  }
+}

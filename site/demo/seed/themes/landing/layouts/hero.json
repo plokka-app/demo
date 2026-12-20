@@ -1,0 +1,22 @@
+{
+  "id": "hero",
+  "name": "Hero",
+  "root": {
+    "type": "rows",
+    "sizes": ["auto", "1fr"],
+    "gap": 72,
+    "children": [
+      { "type": "region", "id": "header", "name": "Header", "allow": ["raw-html"] },
+      {
+        "type": "columns",
+        "sizes": ["5fr", "6fr"],
+        "gap": 56,
+        "align": "center",
+        "children": [
+          { "type": "region", "id": "text", "name": "Text" },
+          { "type": "region", "id": "art", "name": "Illustration" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "start",
+  "name": "Get started and footer",
+  "root": {
+    "type": "rows",
+    "sizes": ["1fr", "auto"],
+    "gap": 72,
+    "children": [
+      {
+        "type": "columns",
+        "sizes": ["1fr", "1fr"],
+        "gap": 48,
+        "align": "center",
+        "children": [
+          { "type": "region", "id": "text", "name": "Text" },
+          { "type": "region", "id": "code", "name": "Commands" }
+        ]
+      },
+      { "type": "region", "id": "footer", "name": "Footer", "allow": ["raw-html"] }
+    ]
+  }
+}
