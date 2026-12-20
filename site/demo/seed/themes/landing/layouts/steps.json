@@ -1,0 +1,22 @@
+{
+  "id": "steps",
+  "name": "Three steps",
+  "root": {
+    "type": "rows",
+    "sizes": ["auto", "1fr"],
+    "gap": 32,
+    "children": [
+      { "type": "region", "id": "head", "name": "Heading" },
+      {
+        "type": "columns",
+        "sizes": ["1fr", "1fr", "1fr"],
+        "gap": 24,
+        "children": [
+          { "type": "region", "id": "step-1", "name": "Step 1" },
+          { "type": "region", "id": "step-2", "name": "Step 2" },
+          { "type": "region", "id": "step-3", "name": "Step 3" }
+        ]
+      }
+    ]
+  }
+}

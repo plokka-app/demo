@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="plokka">
+    <meta name="plokka-deck" content="plokkaweb">
+    <meta name="plokka-hash" content="af1a5cb211ccf9a5ad175cf0488fecff05aca7d4522c3aef9c9edc27649c530a">
+    <title>plokka: drag, drop, reveal</title>
+    <link rel="stylesheet" href="lib/reveal.css">
+    <link rel="stylesheet" href="plokka-base.css">
+    <link rel="stylesheet" href="lib/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="plokka.css">
+    <style>
+:root {
+  --r-background-color: #F5F5F7;
+  --r-main-color: #2F2F39;
+  --r-heading-color: #2F2F39;
+  --r-link-color: #2F2F39;
+  --r-link-color-hover: #2F2F39;
+  --r-selection-background-color: #5CD6FF;
+  --r-main-font: 'DM Sans', sans-serif;
+  --r-heading-font: 'Sour Gummy', sans-serif;
+  --r-code-font: 'DM Mono', monospace;
+  --r-main-font-size: 18px;
+  --r-heading-text-transform: none;
+  --plokka-accent: #5CD6FF;
+}
+</style>
+      <link rel="icon" href="assets/logos/plokka-app-icon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/SourGummy-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/styles/tokens.css">
+    <link rel="stylesheet" href="assets/styles/components.css">
+    <link rel="stylesheet" href="assets/styles/site.css">
+    <link rel="stylesheet" href="assets/styles/slides.css">
+  </head>
+  <body>
+    <div class="reveal plokka-slides"><div class="slides"><section id="top" class="plokka-slide" data-plokka-id="s1" data-plokka-layout="hero"><div class="plokka-layout plokka-rows" style="grid-template-rows:auto 1fr;gap:72px"><div class="plokka-region" data-plokka-region="header"><a class="skip" href="#how">Skip to content</a>
+<a class="site-header__logo" href="./" aria-label="plokka home">
+  <picture>
+    <source srcset="assets/logos/plokka-lockup-inverse.svg" media="(prefers-color-scheme: dark)">
+    <img src="assets/logos/plokka-lockup.svg" alt="plokka" width="168" height="40">
+  </picture>
+</a>
+<nav class="site-nav" aria-label="Main">
+  <a href="#how">How it works</a>
+  <a href="#features">Features</a>
+  <a href="#source">Source format</a>
+  <a href="https://plokka.netlify.app/demo/">Demo</a>
+  <a class="site-nav__gh" href="https://github.com/plokka-app/plokka">GitHub</a>
+</nav></div><div class="plokka-layout plokka-columns" style="grid-template-columns:5fr 6fr;gap:56px;align-items:center"><div class="plokka-region" data-plokka-region="text"><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b2"><div class="plokka-raw-markdown"><div class="eyebrow"><p>Visual editor for reveal.js</p></div></div></div><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b3"><h1>Drag, drop, reveal.</h1></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b4"><div class="plokka-text" style="font-size:1.25em"><p>plokka is a drag-and-drop visual editor for reveal.js presentations, built on Puck.</p></div></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b5"><div class="plokka-text"><p>Arrange slides by hand instead of by markup. Each deck stays a Markdown file you can read, diff and commit.</p></div></div><div class="actions">
+  <a class="pk-button pk-button--secondary" href="https://plokka.netlify.app/demo/">Try the demo</a>
+  <a class="pk-button pk-button--link" href="https://github.com/plokka-app/plokka">Get the source</a>
+  <a class="pk-button pk-button--link" href="#how">See how it works</a>
+</div><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b7"><div class="plokka-raw-markdown"><div class="tag"><p>Open source. MIT licence. Runs on your machine.</p></div></div></div></div><div class="plokka-region" data-plokka-region="art"><figure class="editor" role="img" aria-label="The plokka editor: a block named Image is dragged from the block list onto the right column of a slide.">
+  <div class="editor__bar">
+    <span class="editor__title">Houseplant care</span>
+    <span class="editor__mode"><span class="is-on">Slides</span><span>Theme</span></span>
+    <span class="editor__save">Save</span>
+  </div>
+  <div class="editor__body">
+    <div class="editor__blocks">
+      <p class="tag muted editor__label">BLOCKS</p>
+      <div class="pk-block">Heading</div>
+      <div class="pk-block">Text</div>
+      <div class="pk-block pk-block--placeholder">Image</div>
+      <div class="pk-block">Code</div>
+      <div class="pk-block">Chart</div>
+    </div>
+    <div class="editor__stage">
+      <div class="stage-slide">
+        <p class="stage-slide__title">Watering</p>
+        <div class="stage-slide__cols">
+          <div class="stage-slide__col">
+            <span class="bar"></span><span class="bar bar--short"></span><span class="bar"></span><span class="bar bar--mid"></span>
+          </div>
+          <div class="stage-slide__drop"><span class="tag">drop here</span></div>
+        </div>
+        <div class="drag">
+          <span class="pk-block pk-block--dragging">Image</span>
+          <svg class="spark" viewBox="676 12 122 108" aria-hidden="true"><path d="M685.6 71.4L685.8 21.2M721.6 80.5L750.7 39.8M741.9 111.6L789.3 95.0"/></svg>
+        </div>
+      </div>
+      <div class="editor__strip">
+        <span class="pk-slide"></span>
+        <span class="pk-slide pk-slide--current"></span>
+        <span class="pk-slide"></span>
+        <span class="pk-slide pk-slide--add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+    </div>
+  </div>
+</figure></div></div></div></section><section id="how" class="plokka-slide" data-plokka-id="s2" data-plokka-layout="steps"><div class="plokka-layout plokka-rows" style="grid-template-rows:auto 1fr;gap:32px"><div class="plokka-region" data-plokka-region="head"><h2 class="plokka-slide-title">Pick it up. Put it on a slide.</h2><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b9"><div class="plokka-raw-markdown"><div class="eyebrow"><p>How it works</p></div></div></div></div><div class="plokka-layout plokka-columns" style="grid-template-columns:1fr 1fr 1fr;gap:24px"><div class="plokka-region" data-plokka-region="step-1"><div class="card__art art-folder" aria-hidden="true">
+  <span class="file"><span class="tag">deck.md</span></span>
+  <span class="file"><span class="tag">theme.json</span></span>
+  <span class="file"><span class="tag">assets/</span></span>
+</div><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b11"><div class="plokka-raw-markdown"><div class="tag"><p>01</p></div></div></div><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b12"><h3>Open a folder</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b13"><div class="plokka-text"><p>Point plokka at a folder of decks, such as your team&#39;s decks repository. It reads and writes the files and runs no git commands.</p></div></div></div><div class="plokka-region" data-plokka-region="step-2"><div class="card__art art-slide" aria-hidden="true">
+  <span class="mini-slide"><span class="bar"></span><span class="bar bar--short"></span><span class="mini-slide__block">Text</span></span>
+</div><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b15"><div class="plokka-raw-markdown"><div class="tag"><p>02</p></div></div></div><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b16"><h3>Drag a block</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b17"><div class="plokka-text"><p>Drop headings, text, images, code, callouts, tables and charts into a layout&#39;s regions. The fields panel edits the selected block.</p></div></div></div><div class="plokka-region" data-plokka-region="step-3"><div class="card__art art-export" aria-hidden="true">
+  <span class="file file--wide"><span class="tag">index.html</span></span>
+  <span class="file file--wide"><span class="tag">lib/reveal.js</span></span>
+</div><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b19"><div class="plokka-raw-markdown"><div class="tag"><p>03</p></div></div></div><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b20"><h3>Export the deck</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b21"><div class="plokka-text"><p>Write a standalone reveal.js page, with reveal.js copied next to it or linked from a CDN. The same deck always gives the same HTML.</p></div></div></div></div></div></section><section id="features" class="plokka-slide" data-plokka-id="s3" data-plokka-layout="features"><div class="plokka-layout plokka-rows" style="grid-template-rows:auto 1fr;gap:32px"><div class="plokka-region" data-plokka-region="head"><h2 class="plokka-slide-title">Hands on</h2><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b22"><div class="plokka-raw-markdown"><div class="eyebrow"><p>What it does</p></div></div></div></div><div class="plokka-layout plokka-rows" style="grid-template-rows:1fr 1fr;gap:24px"><div class="plokka-layout plokka-columns" style="grid-template-columns:1fr 1fr 1fr;gap:24px"><div class="plokka-region" data-plokka-region="feature-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="6" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><path d="M15 7h6M18 4v6M15 17h6"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b24"><h3>Reorder slides by hand</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b25"><div class="plokka-text"><p>Drag slides in the filmstrip, stack them into vertical groups, or move them from the keyboard. Every action can be undone.</p></div></div></div><div class="plokka-region" data-plokka-region="feature-2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M12 12h9"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b27"><h3>Build layouts from regions</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b28"><div class="plokka-text"><p>Compose layouts from columns, rows and named regions, and choose which blocks each region accepts.</p></div></div></div><div class="plokka-region" data-plokka-region="feature-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h8"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b30"><h3>Theme one deck or all</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b31"><div class="plokka-text"><p>Edit the shared theme, or override colours, fonts and layouts for a single deck. An override saves only the settings you changed.</p></div></div></div></div><div class="plokka-layout plokka-columns" style="grid-template-columns:1fr 1fr 1fr;gap:24px"><div class="plokka-region" data-plokka-region="feature-4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b33"><h3>Add standard blocks</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b34"><div class="plokka-text"><p>Place callouts, cards, stats, tables and charts. They take their colours, fonts and sizes from the deck&#39;s theme.</p></div></div></div><div class="plokka-region" data-plokka-region="feature-5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b36"><h3>Import a reveal.js deck</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b37"><div class="plokka-text"><p>Bring in a plain reveal.js HTML file. Each slide keeps its markup, backgrounds, transitions and speaker notes.</p></div></div></div><div class="plokka-region" data-plokka-region="feature-6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8l4 2-4 2zM8 20h8M12 16v4"/></svg><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b39"><h3>Present from any slide</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b40"><div class="plokka-text"><p>Run the deck in reveal.js from the current slide in a window, or from the start in full screen, with the speaker view.</p></div></div></div></div></div></div></section><section id="source" class="plokka-slide" data-plokka-id="s4" data-plokka-layout="split"><div class="plokka-layout plokka-columns" style="grid-template-columns:5fr 6fr;gap:48px;align-items:start"><div class="plokka-region" data-plokka-region="text"><h2 class="plokka-slide-title">Keep decks as text.</h2><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b41"><div class="plokka-raw-markdown"><div class="eyebrow"><p>Source format</p></div></div></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b42"><div class="plokka-text"><p>A deck is one <code>deck.md</code> file in the Pandoc and Quarto reveal.js dialect. Headings start slides, fenced divs hold regions, and speaker notes sit next to their slide.</p>
+<p>Content that plokka does not model is kept and written back as it was. Export checks for hand edits and asks before it overwrites one.</p></div></div></div><div class="plokka-region" data-plokka-region="example"><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b43"><div class="plokka-raw-markdown"><div class="tag"><p>decks/plant-care/deck.md</p></div></div></div><div class="plokka-block" data-plokka-block="code" data-plokka-id="b44"><pre class="plokka-code"><code class="language-markdown" data-trim="">---
+title: Houseplant care in five minutes
+theme: default
+reveal:
+  transition: slide
+---
+
+# What plants need {layout=title-content}
+
+::: body
+- **Light**: bright, indirect light
+- **Water**: when the top 2 cm is dry
+:::
+
+::: notes
+Ask who has killed a houseplant this year.
+:::</code></pre></div></div></div></section><section id="site" class="plokka-slide" data-plokka-id="s5" data-plokka-layout="split"><div class="plokka-layout plokka-columns" style="grid-template-columns:5fr 6fr;gap:48px;align-items:start"><div class="plokka-region" data-plokka-region="text"><h2 class="plokka-slide-title">This page is a plokka deck.</h2><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b45"><div class="plokka-raw-markdown"><div class="eyebrow"><p>About this site</p></div></div></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b46"><div class="plokka-text"><p>This page is one <code>deck.md</code> file, written in plokka and exported with its web export. Each section of the page is a slide of the deck, and each card is a region of a slide&#39;s layout.</p>
+<p>The same file exported as a presentation gives the slide version of this page. The Web and Slides switch at the bottom of the window moves between the two versions.</p></div></div><div class="actions">
+  <a class="pk-button pk-button--link" href="https://github.com/plokka-app/plokka-web/blob/main/site/decks/landing/deck.md">Read the source of this page</a>
+</div></div><div class="plokka-region" data-plokka-region="example"><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b48"><div class="plokka-raw-markdown"><div class="tag"><p>plokka-web/site/decks/landing/deck.md</p></div></div></div><div class="plokka-block" data-plokka-block="code" data-plokka-id="b49"><pre class="plokka-code"><code class="language-markdown" data-trim="">---
+title: &quot;plokka: drag, drop, reveal&quot;
+theme: plokka-web
+web:
+  stylesheets:
+    - assets/styles/site.css
+---
+
+## This page is a plokka deck. {#site layout=split}
+
+::: text
+This page is one `deck.md` file, ...
+:::</code></pre></div></div></div></section><section id="credits" class="plokka-slide" data-plokka-id="s6" data-plokka-layout="credits"><div class="plokka-layout plokka-rows" style="grid-template-rows:auto 1fr;gap:32px"><div class="plokka-region" data-plokka-region="head"><h2 class="plokka-slide-title">Built on Puck and reveal.js.</h2><div class="plokka-block" data-plokka-block="raw-markdown" data-plokka-id="b50"><div class="plokka-raw-markdown"><div class="eyebrow"><p>Credits</p></div></div></div></div><div class="plokka-layout plokka-columns" style="grid-template-columns:1fr 1fr;gap:24px"><div class="plokka-region" data-plokka-region="credit-1"><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b51"><h3>Puck</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b52"><div class="plokka-text"><p>The open-source visual editor for React. It draws plokka&#39;s canvas, block palette, outline and fields.</p></div></div><a class="pk-button pk-button--link" href="https://puckeditor.com">Visit puckeditor.com</a></div><div class="plokka-region" data-plokka-region="credit-2"><div class="plokka-block" data-plokka-block="heading" data-plokka-id="b54"><h3>reveal.js</h3></div><div class="plokka-block" data-plokka-block="text" data-plokka-id="b55"><div class="plokka-text"><p>The HTML presentation framework. It renders every slide, in the editor canvas and in the exported page.</p></div></div><a class="pk-button pk-button--link" href="https://revealjs.com">Visit revealjs.com</a></div></div></div></section><section id="start" class="plokka-slide" data-plokka-id="s7" data-plokka-layout="start"><div class="plokka-layout plokka-rows" style="grid-template-rows:1fr auto;gap:72px"><div class="plokka-layout plokka-columns" style="grid-template-columns:1fr 1fr;gap:48px;align-items:center"><div class="plokka-region" data-plokka-region="text"><h2 class="plokka-slide-title">Decks you can grab.</h2><div class="plokka-block" data-plokka-block="text" data-plokka-id="b57"><div class="plokka-text" style="font-size:1.25em"><p>Clone the repository, install, and open your deck folder.</p></div></div><a class="pk-button pk-button--primary" href="https://github.com/plokka-app/plokka">Get the source on GitHub</a></div><div class="plokka-region" data-plokka-region="code"><div class="plokka-block" data-plokka-block="code" data-plokka-id="b59"><pre class="plokka-code"><code class="language-sh" data-trim=""># Node.js 22
+git clone https://github.com/plokka-app/plokka.git
+cd plokka
+npm install
+npm run dev
+# or open the example decks
+PLOKKA_DECKS_DIR=examples/decks npm run dev</code></pre></div></div></div><div class="plokka-region" data-plokka-region="footer"><picture>
+  <source srcset="assets/logos/plokka-lockup-inverse.svg" media="(prefers-color-scheme: dark)">
+  <img src="assets/logos/plokka-lockup.svg" alt="plokka" width="118" height="28">
+</picture>
+<p class="muted">Built on Puck and reveal.js. MIT licence. &copy; 2026 plokka app.</p>
+<nav aria-label="Footer">
+  <a href="https://github.com/plokka-app/plokka">GitHub</a>
+  <a href="https://github.com/plokka-app/plokka/blob/main/LICENSE">Licence</a>
+</nav></div></div></section></div></div>
+    <script src="lib/reveal.js"></script>
+    <script src="lib/plugin/notes.js"></script>
+    <script src="lib/plugin/highlight.js"></script>
+    <script>
+      Reveal.initialize(Object.assign({
+        "width": 1360,
+        "height": 765,
+        "margin": 0.04,
+        "center": false,
+        "transition": "fade",
+        "transitionSpeed": "default",
+        "controls": true,
+        "progress": true,
+        "slideNumber": false,
+        "hash": true
+      }, { plugins: [RevealNotes, RevealHighlight] }));
+    </script>
+  <nav class="mode-switch" aria-label="Page format"><a href="../">Web</a><a href="./" aria-current="page">Slides</a></nav>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "landing",
+  "name": "Landing page",
+  "colors": {
+    "background": "#F5F5F7",
+    "text": "#2F2F39",
+    "heading": "#2F2F39",
+    "link": "#2F2F39",
+    "selection": "#5CD6FF",
+    "accent": "#5CD6FF"
+  },
+  "fonts": {
+    "body": {
+      "family": "DM Sans",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+    },
+    "heading": {
+      "family": "Sour Gummy",
+      "url": "https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@600&display=swap"
+    },
+    "code": {
+      "family": "DM Mono",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+    }
+  },
+  "slideSize": {
+    "width": 1360,
+    "height": 765
+  },
+  "baseFontSize": 18,
+  "headingTextTransform": "none",
+  "layouts": [
+    "hero",
+    "steps",
+    "features",
+    "split",
+    "credits",
+    "start"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "credits",
+  "name": "Two credits",
+  "root": {
+    "type": "rows",
+    "sizes": ["auto", "1fr"],
+    "gap": 32,
+    "children": [
+      { "type": "region", "id": "head", "name": "Heading" },
+      {
+        "type": "columns",
+        "sizes": ["1fr", "1fr"],
+        "gap": 24,
+        "children": [
+          { "type": "region", "id": "credit-1", "name": "Credit 1" },
+          { "type": "region", "id": "credit-2", "name": "Credit 2" }
+        ]
+      }
+    ]
+  }
+}

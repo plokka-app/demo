@@ -388,3 +388,26 @@ main.plokka-web [data-plokka-region="footer"] a { font-weight: 500; }
   main.plokka-web pre { font-size: 14px; }
   main.plokka-web [data-plokka-region="code"] pre { font-size: 14px; }
 }
+
+/* Web and Slides switch, added to both pages by scripts/pages.mjs. */
+.mode-switch {
+  position: fixed; bottom: var(--space-16); left: 50%; z-index: 40;
+  display: inline-flex;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+.mode-switch a {
+  display: inline-flex; align-items: center;
+  min-height: 40px; padding: 0 var(--space-16);
+  font-size: 15px; font-weight: 500; line-height: 1;
+  color: var(--ink); text-decoration: none;
+}
+.mode-switch a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mode-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.mode-switch a[aria-current="page"]:hover { text-decoration: none; }
+.mode-switch a:focus-visible { outline-offset: -5px; outline-color: var(--sky); }
