@@ -1,0 +1,25 @@
+{
+  "id": "title",
+  "name": "Title",
+  "root": {
+    "type": "rows",
+    "sizes": [
+      "auto",
+      "auto"
+    ],
+    "gap": 24,
+    "align": "center",
+    "children": [
+      {
+        "type": "region",
+        "id": "title",
+        "name": "Title"
+      },
+      {
+        "type": "region",
+        "id": "subtitle",
+        "name": "Subtitle"
+      }
+    ]
+  }
+}

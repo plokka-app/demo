@@ -1,0 +1,13 @@
+{
+  "id": "section",
+  "name": "Section break",
+  "root": {
+    "type": "rows",
+    "sizes": ["1fr"],
+    "gap": 0,
+    "align": "center",
+    "children": [
+      { "type": "region", "id": "main", "name": "Main" }
+    ]
+  }
+}

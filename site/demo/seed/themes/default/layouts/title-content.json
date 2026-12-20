@@ -1,0 +1,28 @@
+{
+  "id": "title-content",
+  "name": "Title and content",
+  "root": {
+    "type": "rows",
+    "sizes": [
+      "auto",
+      "1fr"
+    ],
+    "gap": 32,
+    "children": [
+      {
+        "type": "region",
+        "id": "title",
+        "name": "Title",
+        "allow": [
+          "heading",
+          "text"
+        ]
+      },
+      {
+        "type": "region",
+        "id": "body",
+        "name": "Body"
+      }
+    ]
+  }
+}
