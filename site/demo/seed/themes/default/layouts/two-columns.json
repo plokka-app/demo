@@ -1,0 +1,21 @@
+{
+  "id": "two-columns",
+  "name": "Two columns",
+  "root": {
+    "type": "rows",
+    "sizes": ["auto", "1fr"],
+    "gap": 32,
+    "children": [
+      { "type": "region", "id": "title", "name": "Title", "allow": ["heading"] },
+      {
+        "type": "columns",
+        "sizes": ["1fr", "1fr"],
+        "gap": 48,
+        "children": [
+          { "type": "region", "id": "left", "name": "Left" },
+          { "type": "region", "id": "right", "name": "Right" }
+        ]
+      }
+    ]
+  }
+}

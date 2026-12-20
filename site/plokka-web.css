@@ -1,0 +1,84 @@
+/*
+ * Web page export: one section per slide, height set by content.
+ * Theme colours and fonts come from the --r-* variables; the page font size
+ * scales with the viewport (--plokka-web-font-size, set by the page).
+ */
+html { scroll-behavior: smooth; }
+body.plokka-web-page {
+  margin: 0;
+  background-color: var(--r-background-color);
+  color: var(--r-main-color);
+}
+.reveal.plokka-web {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  font-size: var(--plokka-web-font-size, var(--r-main-font-size));
+  line-height: 1.3;
+}
+.plokka-web .plokka-section {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--r-block-margin, 20px) * 3) var(--plokka-web-gutter, 5vw);
+  scroll-margin-top: var(--plokka-web-scroll-margin, 0px);
+}
+.plokka-web .plokka-section-bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.plokka-web .plokka-section-body {
+  position: relative;
+  max-width: var(--plokka-web-max-width, 960px);
+  margin: 0 auto;
+}
+.plokka-web .plokka-layout { height: auto; }
+.plokka-web .plokka-image img { max-height: none; }
+
+@media (max-width: 720px) {
+  /* Column layouts stack; the inline grid tracks no longer apply. */
+  .plokka-web .plokka-columns { display: flex; flex-direction: column; }
+  .plokka-web pre { width: 100%; }
+}
+
+/*
+ * Scroll animations. They run only when the page script has set
+ * html.plokka-js and the reader allows motion; otherwise every section and
+ * fragment is shown in its final state.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .plokka-js .plokka-section > .plokka-section-body {
+    transition-property: opacity, transform;
+    transition-duration: 0.8s;
+    transition-timing-function: ease;
+  }
+  .plokka-js .plokka-section[data-plokka-transition-speed="fast"] > .plokka-section-body { transition-duration: 0.4s; }
+  .plokka-js .plokka-section[data-plokka-transition-speed="slow"] > .plokka-section-body { transition-duration: 1.2s; }
+  .plokka-js .plokka-section:not(.plokka-visible):not([data-plokka-transition="none"]) > .plokka-section-body { opacity: 0; }
+  .plokka-js .plokka-section[data-plokka-transition="slide"]:not(.plokka-visible) > .plokka-section-body { transform: translateY(3em); }
+  .plokka-js .plokka-section[data-plokka-transition="zoom"]:not(.plokka-visible) > .plokka-section-body { transform: scale(0.9); }
+  .plokka-js .plokka-section[data-plokka-transition="convex"]:not(.plokka-visible) > .plokka-section-body { transform: perspective(1000px) rotateX(12deg) translateY(2em); }
+  .plokka-js .plokka-section[data-plokka-transition="concave"]:not(.plokka-visible) > .plokka-section-body { transform: perspective(1000px) rotateX(-12deg) translateY(2em); }
+
+  .plokka-js .plokka-web .fragment {
+    transition-property: opacity, transform, color, background-color;
+    transition-duration: 0.5s;
+    transition-timing-function: ease;
+  }
+  /* Entrance styles, and exit styles (which stay visible on a page), start hidden. */
+  .plokka-js .plokka-web .fragment:not(.plokka-visible):not(.grow):not(.shrink):not(.strike):not([class*="highlight-"]) { opacity: 0; }
+  .plokka-js .plokka-web .fragment.fade-up:not(.plokka-visible) { transform: translateY(1em); }
+  .plokka-js .plokka-web .fragment.fade-down:not(.plokka-visible) { transform: translateY(-1em); }
+  .plokka-js .plokka-web .fragment.fade-left:not(.plokka-visible) { transform: translateX(1em); }
+  .plokka-js .plokka-web .fragment.fade-right:not(.plokka-visible) { transform: translateX(-1em); }
+  /* Emphasis styles apply their effect once in view. */
+  .plokka-js .plokka-web .fragment.grow.plokka-visible { transform: scale(1.3); }
+  .plokka-js .plokka-web .fragment.shrink.plokka-visible { transform: scale(0.7); }
+}
+.plokka-web .fragment.strike.plokka-visible, html:not(.plokka-js) .plokka-web .fragment.strike { text-decoration: line-through; }
+.plokka-web .fragment.highlight-red.plokka-visible, html:not(.plokka-js) .plokka-web .fragment.highlight-red { color: #ff2c2d; }
+.plokka-web .fragment.highlight-green.plokka-visible, html:not(.plokka-js) .plokka-web .fragment.highlight-green { color: #17ff2e; }
+.plokka-web .fragment.highlight-blue.plokka-visible, html:not(.plokka-js) .plokka-web .fragment.highlight-blue { color: #1b91ff; }

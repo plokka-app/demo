@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "name": "Default",
+  "colors": {
+    "background": "#ffffff",
+    "text": "#1f2933",
+    "heading": "#111827",
+    "link": "#2563eb",
+    "selection": "#bfdbfe",
+    "accent": "#f59e0b"
+  },
+  "fonts": {
+    "body": {
+      "family": "Inter",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "heading": {
+      "family": "Inter",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "code": {
+      "family": "JetBrains Mono",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+    }
+  },
+  "slideSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "baseFontSize": 32,
+  "headingTextTransform": "none",
+  "layouts": [
+    "title",
+    "title-content",
+    "two-columns",
+    "section"
+  ]
+}

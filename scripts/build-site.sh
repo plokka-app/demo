@@ -1,18 +1,32 @@
 #!/usr/bin/env bash
-# Builds the plokka site into dist/ from the two submodules:
+# Rebuilds the committed site in site/ from plokka-app/plokka and plokka-app/plokka-web:
 #
 #   /        the plokka landing page (plokka-web, built with plokka's web export)
 #   /demo/   the plokka editor demo (plokka's demo build)
 #   /sw.js   the demo's service worker, at the root so that it answers /api/ and /__plokka/
 #
-# The submodules are not changed. Run from the repository root after
-# `git submodule update --init`.
+# Clones both repositories into .build/ (read access required), builds them, replaces
+# site/, and records the source commits in SOURCE_COMMITS.
+#
+#   PLOKKA_REF      branch, tag or commit of plokka-app/plokka (default: main)
+#   PLOKKA_WEB_REF  branch, tag or commit of plokka-app/plokka-web (default: main)
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="$root/dist"
-plokka="$root/plokka"
-web="$root/plokka-web"
+work="$root/.build"
+out="$root/site"
+plokka="$work/plokka"
+web="$work/plokka-web"
+
+fetch() { # url dir ref
+  if [ ! -d "$2/.git" ]; then git clone --quiet "$1" "$2"; fi
+  git -C "$2" fetch --quiet origin
+  git -C "$2" checkout --quiet --detach "origin/$3" 2>/dev/null || git -C "$2" checkout --quiet --detach "$3"
+}
+
+mkdir -p "$work"
+fetch https://github.com/plokka-app/plokka.git "$plokka" "${PLOKKA_REF:-main}"
+fetch https://github.com/plokka-app/plokka-web.git "$web" "${PLOKKA_WEB_REF:-main}"
 
 rm -rf "$out"
 mkdir -p "$out"
@@ -30,4 +44,10 @@ cp -R "$web/dist/." "$out/"
 (cd "$plokka" && npx vite build --mode demo --base /demo/ --outDir "$out/demo" --emptyOutDir)
 (cd "$plokka" && npx vite build -c vite.demo.config.ts --outDir "$out")
 
-echo "Built $out: landing page at /, editor demo at /demo/"
+{
+  echo "plokka-app/plokka $(git -C "$plokka" rev-parse HEAD)"
+  echo "plokka-app/plokka-web $(git -C "$web" rev-parse HEAD)"
+} > "$root/SOURCE_COMMITS"
+
+echo "Built $out from:"
+cat "$root/SOURCE_COMMITS"
