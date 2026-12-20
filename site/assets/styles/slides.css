@@ -1,0 +1,180 @@
+/* Slide version of the landing page: plokka's presentation export of the same deck.
+   scripts/pages.mjs loads this file after tokens.css, components.css and site.css,
+   and adds the class plokka-slides to the .reveal element.
+
+   site.css styles the web page through `main.plokka-web` selectors, which do not
+   match here; its unscoped rules (cards, the editor illustration, step art, the
+   mode switch) apply to both. This file restyles the rest for a 1360 x 765 slide.
+   Slide markup: <section class="plokka-slide" data-plokka-layout="…"> holding
+   .plokka-layout grids, .plokka-region regions and .plokka-block blocks. */
+
+.reveal-viewport, body { background: var(--paper); }
+
+.reveal.plokka-slides {
+  --r-background-color: var(--paper);
+  --r-main-color: var(--ink);
+  --r-main-font: var(--font-sans);
+  --r-heading-color: var(--ink);
+  --r-heading-font: var(--font-display);
+  --r-link-color: var(--ink);
+  --r-link-color-hover: var(--ink);
+  --r-selection-background-color: var(--sky);
+  --r-selection-color: var(--on-sky);
+  --r-block-margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slide frame: 56px sides, 40px top, 72px bottom for the mode switch and controls. */
+.reveal.plokka-slides .slides > section.plokka-slide { padding: 40px 56px 72px; text-align: left; }
+
+.reveal.plokka-slides :is(p, h1, h2, h3, ul, ol, figure, pre, img) { margin: 0; }
+.reveal.plokka-slides :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; line-height: 1.05; color: var(--ink); text-transform: none; letter-spacing: normal; }
+.reveal.plokka-slides :is(p, li) { line-height: 1.45; }
+.reveal.plokka-slides a { color: inherit; }
+.reveal.plokka-slides :is(img, svg) { display: block; max-width: 100%; max-height: none; }
+.reveal.plokka-slides code { font-family: var(--font-mono); font-size: .92em; }
+.reveal.plokka-slides :is(.eyebrow, .tag, code, pre) { font-variant-ligatures: none; }
+.reveal.plokka-slides .plokka-region { gap: var(--space-10); }
+
+/* Buttons: reveal.js's link colour rule outranks the design system's classes. */
+.reveal.plokka-slides a.pk-button { color: var(--ink); }
+.reveal.plokka-slides a:is(.pk-button--primary, .pk-button--danger, .pk-button--warning, .pk-button--success, .pk-button--info) { color: var(--on-sky); }
+.reveal.plokka-slides a.pk-button--secondary { color: var(--paper); }
+.reveal.plokka-slides a.pk-button--link { text-decoration: underline; }
+
+/* Type */
+.reveal.plokka-slides h1 { font-size: 88px; line-height: .95; }
+.reveal.plokka-slides h2.plokka-slide-title { font-family: var(--font-sans); font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.reveal.plokka-slides h3 { font-family: var(--font-sans); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.reveal.plokka-slides .eyebrow { font-family: var(--font-mono); font-size: 15px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.reveal.plokka-slides .tag { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; }
+.reveal.plokka-slides .muted { color: var(--ink-muted); }
+.reveal.plokka-slides .plokka-text > p + p { margin-top: var(--space-16); }
+
+/* Section titles sit below their eyebrow with a gap before the content. */
+.reveal.plokka-slides [data-plokka-region="head"] { gap: var(--space-10); }
+.reveal.plokka-slides :is([data-plokka-layout="steps"], [data-plokka-layout="features"], [data-plokka-layout="credits"]) > .plokka-layout { row-gap: var(--space-32) !important; }
+
+/* Hero */
+.reveal.plokka-slides [data-plokka-layout="hero"] { padding-top: 0; }
+.reveal.plokka-slides [data-plokka-layout="hero"] > .plokka-layout { row-gap: var(--space-48) !important; }
+.reveal.plokka-slides .skip { display: none; }
+.reveal.plokka-slides [data-plokka-region="header"]::after { width: 1360px; }
+.reveal.plokka-slides .site-header__logo { display: block; }
+.reveal.plokka-slides .site-header__logo img { width: 168px; height: auto; }
+.reveal.plokka-slides .site-nav a { font-size: 17px; font-weight: 500; text-decoration: none; }
+.reveal.plokka-slides .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.reveal.plokka-slides [data-plokka-layout="hero"] [data-plokka-region="text"] { gap: var(--space-16); }
+.reveal.plokka-slides [data-plokka-layout="hero"] [data-plokka-region="text"] > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
+.reveal.plokka-slides [data-plokka-layout="hero"] .plokka-text[style] { font-size: 22px !important; line-height: 1.4; }
+.reveal.plokka-slides [data-plokka-layout="hero"] .plokka-text:not([style]) { font-size: 18px; color: var(--ink-muted); }
+.reveal.plokka-slides [data-plokka-layout="hero"] .actions { margin-top: var(--space-10); }
+.reveal.plokka-slides .stage-slide__title { font-weight: 700; font-size: 24px; line-height: 1.1; font-family: var(--font-sans); }
+.reveal.plokka-slides .spark {
+  position: absolute;
+  width: 34px; height: auto;
+  left: calc(100% - 7px);
+  bottom: calc(100% - 4px);
+  fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: round;
+}
+.reveal.plokka-slides .pk-slide--add svg { width: 20px; fill: none; stroke: var(--ink-muted); stroke-width: 2; stroke-linecap: round; }
+
+/* Cards size to their content. */
+.reveal.plokka-slides :is([data-plokka-region^="step-"], [data-plokka-region^="feature-"], [data-plokka-region^="credit-"]) { align-self: start; }
+.reveal.plokka-slides [data-plokka-region^="feature-"] { padding: var(--space-16) var(--space-24) var(--space-24); }
+.reveal.plokka-slides .icon { width: 32px; height: 32px; margin-bottom: var(--space-10); fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.reveal.plokka-slides [data-plokka-layout="features"] p { font-size: 16px; }
+.reveal.plokka-slides .card__art { height: 140px; }
+
+/* Split sections: text beside a captioned example (always dark). */
+.reveal.plokka-slides [data-plokka-layout="split"] [data-plokka-region="text"] { gap: var(--space-16); }
+.reveal.plokka-slides [data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-block:has(.eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
+.reveal.plokka-slides [data-plokka-layout="split"] [data-plokka-region="text"] .plokka-slide-title { margin-bottom: var(--space-10); }
+.reveal.plokka-slides :is([data-plokka-region="example"], [data-plokka-layout="start"] > .plokka-layout > .plokka-columns) {
+  color-scheme: dark;
+  --paper: #2F2F39;
+  --surface: #3B3B46;
+  --ink: #F5F5F7;
+  --ink-muted: #B9B9C2;
+  --line: #5E5E66;
+  --fill-rest: #4A4A56;
+  color: var(--ink);
+  background: var(--paper);
+}
+.reveal.plokka-slides [data-plokka-region="example"] {
+  gap: 0;
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.reveal.plokka-slides [data-plokka-region="example"] .plokka-raw-markdown > .tag {
+  padding: var(--space-12) var(--space-24);
+  border-bottom: var(--stroke) solid var(--line);
+  color: var(--ink-muted);
+}
+.reveal.plokka-slides pre {
+  width: auto;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: none;
+}
+.reveal.plokka-slides pre code { display: block; max-height: none; padding: 0; overflow: visible; background: none; font-size: inherit; white-space: pre; color: var(--ink); }
+.reveal.plokka-slides .plokka-code { font-size: inherit; }
+.reveal.plokka-slides [data-plokka-region="example"] pre { padding: var(--space-24); }
+
+/* Get started: a dark panel, then the footer. */
+.reveal.plokka-slides [data-plokka-layout="start"] > .plokka-layout { row-gap: var(--space-48) !important; }
+.reveal.plokka-slides [data-plokka-layout="start"] > .plokka-layout > .plokka-columns {
+  padding: var(--space-56);
+  border-radius: var(--radius-xl);
+}
+.reveal.plokka-slides [data-plokka-layout="start"] [data-plokka-region="text"] { gap: var(--space-24); align-items: flex-start; }
+.reveal.plokka-slides [data-plokka-layout="start"] .plokka-text { font-size: 22px !important; }
+.reveal.plokka-slides [data-plokka-region="code"] pre {
+  padding: var(--space-24);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  font-size: 17px;
+}
+@media (prefers-color-scheme: dark) {
+  .reveal.plokka-slides [data-plokka-layout="start"] > .plokka-layout > .plokka-columns { background: var(--surface); border: var(--stroke) solid var(--ink); }
+  .reveal.plokka-slides [data-plokka-region="code"] pre { background: var(--paper); }
+}
+.reveal.plokka-slides [data-plokka-region="footer"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+  padding-top: var(--space-24);
+  font-size: 15px;
+  border-top: var(--stroke) solid var(--ink);
+}
+.reveal.plokka-slides [data-plokka-region="footer"] a { font-weight: 500; }
+
+/* reveal.js controls and progress bar in the page's ink. */
+.reveal.plokka-slides .controls { color: var(--ink); }
+.reveal.plokka-slides .progress { color: var(--sky); background: var(--fill-rest); }
+
+/* The switch sits bottom left, clear of the controls. */
+.reveal-viewport .mode-switch { left: var(--space-16); transform: none; }
+
+/* site.css narrows the page below 720px; a slide keeps its 1360px layout and scales. */
+@media (max-width: 720px) {
+  .reveal.plokka-slides .site-nav a:not(.site-nav__gh) { display: inline; }
+  .reveal.plokka-slides [data-plokka-region="header"] { min-height: 88px; }
+  .reveal.plokka-slides .editor__body { grid-template-columns: 150px minmax(0, 1fr); }
+  .reveal.plokka-slides .editor__blocks { display: grid; }
+  .reveal.plokka-slides .editor__stage { padding: var(--space-24); }
+  .reveal.plokka-slides .editor__mode { display: inline-flex; }
+  .reveal.plokka-slides .stage-slide__col { gap: 10px; }
+  .reveal.plokka-slides .bar { height: 10px; }
+  .reveal.plokka-slides .mini-slide .bar { height: 8px; }
+  .reveal.plokka-slides .drag .pk-block--dragging { font-size: 17px; padding: 14px 22px; }
+}

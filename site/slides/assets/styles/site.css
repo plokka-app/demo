@@ -1,0 +1,413 @@
+/* Landing page layout for plokka's web export.
+   Reads the tokens in tokens.css and the component classes in components.css.
+
+   The export writes one <section class="plokka-section" data-plokka-layout="…">
+   per slide inside <main class="reveal plokka-web">, each region as
+   <div class="plokka-region" data-plokka-region="…">, and each block as
+   <div class="plokka-block" data-plokka-block="…">. Layout ids and region ids
+   come from site/themes/plokka-web/layouts.
+
+   plokka-base.css styles elements inside .reveal with selectors such as
+   `:scope p` (specificity 0,1,1). Rules here that reset or restyle those
+   elements start with `main.plokka-web` so that they win. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The export colours body.plokka-web-page from the theme's fixed background;
+   the page follows the light or dark tokens instead. */
+body, body.plokka-web-page {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+main.plokka-web {
+  /* Point reveal.js's theme variables at the design tokens. */
+  --r-background-color: var(--paper);
+  --r-main-color: var(--ink);
+  --r-main-font: var(--font-sans);
+  --r-main-font-size: 18px;
+  --r-heading-color: var(--ink);
+  --r-heading-font: var(--font-display);
+  --r-heading-font-weight: 600;
+  --r-heading-line-height: 1;
+  --r-heading-letter-spacing: normal;
+  --r-heading-text-transform: none;
+  --r-heading-margin: 0;
+  --r-code-font: var(--font-mono);
+  --r-link-color: var(--ink);
+  --r-link-color-hover: var(--ink);
+  --r-selection-background-color: var(--sky);
+  --r-selection-color: var(--on-sky);
+  --r-block-margin: 0;
+  --plokka-web-font-size: 18px;
+  --gutter: clamp(var(--space-24), 5vw, var(--space-72));
+
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+main.plokka-web :is(p, h1, h2, h3, ul, ol, figure, pre, img) { margin: 0; }
+main.plokka-web :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; line-height: 1.05; color: var(--ink); text-transform: none; }
+main.plokka-web :is(p, li) { line-height: 1.45; }
+main.plokka-web a { color: inherit; }
+main.plokka-web img, main.plokka-web svg { display: block; max-width: 100%; max-height: none; }
+main.plokka-web :is(ul, ol) { display: block; padding: 0; list-style: none; text-align: left; }
+main.plokka-web code { font-family: var(--font-mono); font-size: .92em; }
+main.plokka-web :is(.eyebrow, .tag, code, pre) { font-variant-ligatures: none; }
+
+/* reveal.js's link colour rule outranks the design system's button classes. */
+main.plokka-web a:is(.pk-button--primary, .pk-button--danger, .pk-button--warning, .pk-button--success, .pk-button--info) { color: var(--on-sky); }
+main.plokka-web a.pk-button--secondary { color: var(--paper); }
+main.plokka-web a.pk-button--link { color: var(--ink); text-decoration: underline; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Sections: full-width bands, content capped at 1360px with the page gutter. */
+main.plokka-web .plokka-section {
+  position: relative;
+  display: block;
+  height: auto;
+  padding: var(--space-72) 0;
+  text-align: left;
+}
+main.plokka-web .plokka-section-body {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* A 2px rule above each section between the hero and the get-started panel. */
+.plokka-section:not([data-plokka-layout="hero"], [data-plokka-layout="start"])::before {
+  content: "";
+  position: absolute; top: 0;
+  left: max(var(--gutter), calc((100% - 1360px) / 2 + var(--gutter)));
+  right: max(var(--gutter), calc((100% - 1360px) / 2 + var(--gutter)));
+  border-top: var(--stroke) solid var(--ink);
+}
+
+/* Layout grids size to their content on the page. */
+main.plokka-web .plokka-layout { height: auto; min-height: 0; }
+:where(main.plokka-web) .plokka-region { display: flex; flex-direction: column; gap: var(--space-10); }
+
+/* Type */
+main.plokka-web h1 { font-size: clamp(60px, 9vw, 104px); line-height: .95; }
+/* H2 (section titles): heading in the sans family. */
+main.plokka-web h2.plokka-slide-title { font-family: var(--font-sans); font-size: 34px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+/* H3 and lower: heading-sm in the sans family. */
+main.plokka-web h3 { font-family: var(--font-sans); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.plokka-web .eyebrow { font-family: var(--font-mono); font-size: 15px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.plokka-web .tag { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; }
+.plokka-web .muted { color: var(--ink-muted); }
+
+/* The eyebrow is written after the slide title in the markup; show it above. */
+.plokka-region > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { order: -1; }
+
+.skip {
+  position: absolute; left: var(--space-16); top: -100px; z-index: 10;
+  padding: var(--space-12) var(--space-16);
+  background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm);
+}
+.skip:focus { top: var(--space-16); }
+
+/* Hero: the header region spans the page with a full-width rule under it. */
+main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
+[data-plokka-layout="hero"] > .plokka-section-body > .plokka-layout { row-gap: var(--space-72) !important; }
+[data-plokka-region="header"] {
+  position: relative;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24) !important;
+  min-height: 88px;
+}
+[data-plokka-region="header"]::after {
+  content: "";
+  position: absolute; bottom: 0; left: 50%;
+  width: 100vw; transform: translateX(-50%);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+.site-header__logo img { width: 168px; height: auto; }
+.site-nav { display: flex; align-items: center; gap: var(--space-32); }
+main.plokka-web .site-nav a { font-size: 17px; font-weight: 500; text-decoration: none; }
+main.plokka-web .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+[data-plokka-layout="hero"] [data-plokka-region="text"] { gap: var(--space-24); }
+[data-plokka-layout="hero"] [data-plokka-region="text"] > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-24)); }
+/* The first text block is the lead, the second the muted body. */
+main.plokka-web [data-plokka-layout="hero"] .plokka-text[style] { font-size: clamp(20px, 2vw, 25px) !important; line-height: 1.4; }
+main.plokka-web [data-plokka-layout="hero"] .plokka-text:not([style]) { font-size: clamp(18px, 1.8vw, 22px); color: var(--ink-muted); }
+[data-plokka-layout="hero"] .plokka-raw-markdown > .tag { color: var(--ink-muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-24); }
+
+/* Editor illustration */
+.editor {
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.editor__bar {
+  display: flex; align-items: center; gap: var(--space-16);
+  padding: var(--space-12) var(--space-24);
+  border-bottom: var(--stroke) solid var(--ink);
+  font-size: 15px; font-weight: 500;
+}
+.editor__title { flex: 1; }
+.editor__mode { display: inline-flex; border: var(--stroke) solid var(--ink); border-radius: var(--radius-pill); overflow: hidden; }
+.editor__mode span { padding: 4px 12px; font-size: 13px; }
+.editor__mode .is-on { background: var(--ink); color: var(--paper); }
+.editor__save { padding: 4px 14px; border: var(--stroke) solid var(--ink); border-radius: var(--radius-pill); font-size: 13px; }
+.editor__body { display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+.editor__blocks {
+  display: grid; align-content: start; gap: var(--space-12);
+  padding: var(--space-24) var(--space-16);
+  border-right: var(--stroke) solid var(--ink);
+  background: var(--paper);
+}
+.editor__label { letter-spacing: .08em; }
+.editor__stage { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--paper); }
+
+.stage-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 6% 6% 7%;
+  display: grid; grid-template-rows: auto 1fr; gap: 6%;
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-md);
+}
+main.plokka-web .stage-slide__title { font-weight: 700; font-size: clamp(18px, 2vw, 26px); line-height: 1.1; }
+.stage-slide__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; min-height: 0; }
+.stage-slide__col { display: grid; align-content: start; gap: 10px; }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--fill-rest); }
+.bar--short { width: 60%; }
+.bar--mid { width: 80%; }
+.stage-slide__drop {
+  display: grid; place-items: center;
+  border: var(--stroke) dashed var(--ink-muted);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+}
+.drag { position: absolute; right: 15%; top: 44%; }
+.drag .pk-block--dragging { display: block; }
+main.plokka-web .spark {
+  position: absolute;
+  width: 34px; height: auto;
+  left: calc(100% - 7px);
+  bottom: calc(100% - 4px);
+  fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: round;
+}
+.editor__strip { display: flex; gap: var(--space-12); }
+.editor__strip .pk-slide { width: auto; min-width: 0; flex: 1 1 0; height: auto; aspect-ratio: 16 / 9; max-width: 96px; }
+.pk-slide--current { background: var(--ink); }
+.pk-slide--add { display: grid; place-items: center; }
+main.plokka-web .pk-slide--add svg { width: 20px; fill: none; stroke: var(--ink-muted); stroke-width: 2; stroke-linecap: round; }
+
+/* Cards: each step, feature and credit region is one card. */
+:is([data-plokka-region^="step-"], [data-plokka-region^="feature-"], [data-plokka-region^="credit-"]) {
+  padding: var(--space-24);
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-lg);
+}
+.plokka-region h3 { margin-bottom: 2px !important; }
+[data-plokka-region^="step-"] .plokka-raw-markdown > .tag { color: var(--ink-muted); }
+[data-plokka-region^="credit-"] .pk-button { align-self: flex-start; margin-top: var(--space-10); }
+
+/* Features: two rows of three in the editor; one six-card grid on the page. */
+[data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows {
+  grid-auto-flow: row !important;
+  grid-template-rows: none !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows > .plokka-columns { display: contents; }
+
+/* Step art: flat shapes at rest, no sky (the hero holds the page's lifted object). */
+.card__art {
+  display: grid; align-content: center; gap: var(--space-12);
+  height: 150px; margin-bottom: var(--space-16);
+  padding: var(--space-16);
+  background: var(--paper);
+  border-radius: var(--radius-md);
+}
+.file {
+  display: flex; align-items: center; gap: var(--space-10);
+  width: 70%; padding: 8px 12px;
+  background: var(--surface);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.file::before { content: ""; width: 14px; height: 16px; border-radius: 3px; background: var(--fog); flex: none; }
+.file--wide { width: 85%; }
+.art-slide { place-items: center; }
+.mini-slide {
+  display: grid; align-content: start; gap: 8px;
+  width: 78%; aspect-ratio: 16 / 9; padding: 12px 14px;
+  background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm);
+}
+.mini-slide .bar { height: 8px; }
+.mini-slide__block {
+  justify-self: start; margin-top: 4px;
+  padding: 4px 10px; border: var(--stroke) solid var(--ink); border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+}
+
+main.plokka-web .icon { width: 32px; height: 32px; margin-bottom: var(--space-12); fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Source format: text beside a captioned example (always dark). */
+main.plokka-web .plokka-text > p + p { margin-top: var(--space-16); }
+[data-plokka-layout="split"] [data-plokka-region="text"] { gap: var(--space-16); }
+[data-plokka-layout="split"] [data-plokka-region="text"] .plokka-slide-title { margin-bottom: var(--space-10) !important; }
+[data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-block:has(.eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
+main.plokka-web [data-plokka-region="example"] {
+  color-scheme: dark;
+  --paper: #2F2F39;
+  --surface: #3B3B46;
+  --ink: #F5F5F7;
+  --ink-muted: #B9B9C2;
+  --line: #5E5E66;
+  --fill-rest: #4A4A56;
+  --sky-text: #5CD6FF;
+  --danger-text: #FC9095;
+  --warning-text: #FED071;
+  --success-text: #4FD98C;
+  --info-text: #C1AAFF;
+  gap: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+[data-plokka-region="example"] .plokka-raw-markdown > .tag {
+  padding: var(--space-12) var(--space-24);
+  border-bottom: var(--stroke) solid var(--line);
+  color: var(--ink-muted);
+}
+main.plokka-web pre {
+  width: auto;
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: none;
+}
+main.plokka-web pre code { display: block; max-height: none; padding: 0; overflow: visible; background: none; font-size: inherit; white-space: pre; }
+main.plokka-web .plokka-code { font-size: inherit; }
+main.plokka-web [data-plokka-region="example"] pre { padding: var(--space-24); }
+
+/* Get started: a dark panel that holds the page's one primary button, then the footer. */
+main.plokka-web [data-plokka-layout="start"] { padding-top: 0; padding-bottom: var(--space-48); }
+[data-plokka-layout="start"] > .plokka-section-body > .plokka-layout { row-gap: var(--space-72) !important; }
+[data-plokka-layout="start"] > .plokka-section-body > .plokka-layout > .plokka-columns {
+  color-scheme: dark;
+  --paper: #2F2F39;
+  --surface: #3B3B46;
+  --ink: #F5F5F7;
+  --ink-muted: #B9B9C2;
+  --line: #5E5E66;
+  --fill-rest: #4A4A56;
+  --sky-text: #5CD6FF;
+  --danger-text: #FC9095;
+  --warning-text: #FED071;
+  --success-text: #4FD98C;
+  --info-text: #C1AAFF;
+  padding: clamp(var(--space-32), 5vw, var(--space-72));
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-xl);
+}
+[data-plokka-layout="start"] [data-plokka-region="text"] { gap: var(--space-24); align-items: flex-start; }
+main.plokka-web [data-plokka-layout="start"] .plokka-text { font-size: clamp(18px, 1.8vw, 22px) !important; }
+main.plokka-web [data-plokka-region="code"] pre {
+  padding: var(--space-24);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  font-size: 17px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-plokka-layout="start"] > .plokka-section-body > .plokka-layout > .plokka-columns { background: var(--surface); border: var(--stroke) solid var(--ink); }
+  main.plokka-web [data-plokka-region="code"] pre { background: var(--paper); }
+}
+
+/* Footer */
+main.plokka-web [data-plokka-region="footer"] {
+  position: relative;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+  padding-top: var(--space-32);
+  font-size: 15px;
+  border-top: var(--stroke) solid var(--ink);
+}
+[data-plokka-region="footer"] img { width: 118px; height: auto; }
+[data-plokka-region="footer"] p { flex: 1; min-width: 220px; }
+[data-plokka-region="footer"] nav { display: flex; gap: var(--space-24); }
+main.plokka-web [data-plokka-region="footer"] a { font-weight: 500; }
+
+/* Narrow screens */
+@media (max-width: 1080px) {
+  main.plokka-web :is([data-plokka-layout="hero"], [data-plokka-layout="split"], [data-plokka-layout="start"]) .plokka-columns { grid-template-columns: minmax(0, 1fr) !important; grid-auto-flow: row !important; }
+  [data-plokka-layout="hero"] .plokka-columns { row-gap: var(--space-48) !important; }
+  [data-plokka-layout="split"] .plokka-columns,
+  [data-plokka-layout="start"] .plokka-columns { row-gap: var(--space-48) !important; }
+  main.plokka-web [data-plokka-layout="steps"] .plokka-columns,
+  [data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-flow: row !important; }
+}
+@media (max-width: 720px) {
+  .site-nav a:not(.site-nav__gh) { display: none; }
+  [data-plokka-region="header"] { min-height: 72px; }
+  .site-header__logo img { width: 136px; }
+  [data-plokka-layout="hero"] > .plokka-section-body > .plokka-layout { row-gap: var(--space-48) !important; }
+  main.plokka-web .plokka-section { padding-block: var(--space-48); }
+  main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
+  main.plokka-web [data-plokka-layout="start"] { padding-top: 0; }
+  /* Keep the grid (the export switches columns to flex here) so wide code blocks scroll inside their column. */
+  main.plokka-web .plokka-section .plokka-columns,
+  main.plokka-web [data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows { display: grid; grid-template-columns: minmax(0, 1fr) !important; grid-auto-flow: row !important; }
+  .editor__body { grid-template-columns: minmax(0, 1fr); }
+  .editor__blocks { display: none; }
+  .editor__stage { padding: var(--space-16); }
+  .editor__mode { display: none; }
+  .stage-slide__col { gap: 6px; }
+  .bar { height: 7px; }
+  .drag .pk-block--dragging { font-size: 15px; padding: 10px 16px; }
+  main.plokka-web pre { font-size: 14px; }
+  main.plokka-web [data-plokka-region="code"] pre { font-size: 14px; }
+}
+
+/* Web and Slides switch, added to both pages by scripts/pages.mjs. */
+.mode-switch {
+  position: fixed; bottom: var(--space-16); left: 50%; z-index: 40;
+  display: inline-flex;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+.mode-switch a {
+  display: inline-flex; align-items: center;
+  min-height: 40px; padding: 0 var(--space-16);
+  font-size: 15px; font-weight: 500; line-height: 1;
+  color: var(--ink); text-decoration: none;
+}
+.mode-switch a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mode-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.mode-switch a[aria-current="page"]:hover { text-decoration: none; }
+.mode-switch a:focus-visible { outline-offset: -5px; outline-color: var(--sky); }
