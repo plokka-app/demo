@@ -1,0 +1,19 @@
+# Deploys https://plokka.netlify.app/ from the plokka-app/plokka and
+# plokka-app/plokka-web submodules (scripts/build-site.sh):
+#   /        plokka landing page
+#   /demo/   plokka editor demo; edits stay in each visitor's browser storage
+# Netlify clones the submodules at the commits this repository pins. Both are private,
+# so the site's deploy key needs read access to them (see README.md).
+
+[build]
+  command = "bash scripts/build-site.sh"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Browsers must see a new service worker as soon as a deploy ships one.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

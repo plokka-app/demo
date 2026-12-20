@@ -1,0 +1,6 @@
+[submodule "plokka"]
+	path = plokka
+	url = git@github.com:plokka-app/plokka.git
+[submodule "plokka-web"]
+	path = plokka-web
+	url = git@github.com:plokka-app/plokka-web.git
