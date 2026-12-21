@@ -86,7 +86,7 @@ Short note: price, licence or platform.
   </div>
   <div class="window__badge">
     <span class="pk-block pk-block--dragging">New</span>
-    <svg class="spark" viewBox="676 12 122 108" aria-hidden="true"><path d="M685.6 71.4L685.8 21.2M721.6 80.5L750.7 39.8M741.9 111.6L789.3 95.0"/></svg>
+    <svg class="spark" viewBox="676 12 122 108" width="34" height="30" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true"><path d="M685.6 71.4L685.8 21.2M721.6 80.5L750.7 39.8M741.9 111.6L789.3 95.0"/></svg>
   </div>
 </figure>
 ```
@@ -157,7 +157,7 @@ Features
 
 ::: feature-1
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="6" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><path d="M15 7h6M18 4v6M15 17h6"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="6" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><path d="M15 7h6M18 4v6M15 17h6"/></svg>
 ```
 
 ### Feature one
@@ -167,7 +167,7 @@ One or two sentences that state what the feature does.
 
 ::: feature-2
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M12 12h9"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M12 12h9"/></svg>
 ```
 
 ### Feature two
@@ -177,7 +177,7 @@ One or two sentences that state what the feature does.
 
 ::: feature-3
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h8"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h8"/></svg>
 ```
 
 ### Feature three
@@ -187,7 +187,7 @@ One or two sentences that state what the feature does.
 
 ::: feature-4
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
 ```
 
 ### Feature four
@@ -197,7 +197,7 @@ One or two sentences that state what the feature does.
 
 ::: feature-5
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
 ```
 
 ### Feature five
@@ -207,7 +207,7 @@ One or two sentences that state what the feature does.
 
 ::: feature-6
 ```{=html}
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8l4 2-4 2zM8 20h8M12 16v4"/></svg>
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8l4 2-4 2zM8 20h8M12 16v4"/></svg>
 ```
 
 ### Feature six
