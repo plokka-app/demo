@@ -55,7 +55,8 @@
   --stroke: 2px;
 }
 
-/* Dark theme: for a whole page that prefers it, and for any element marked .theme-dark. */
+/* Dark theme: for a web page export that prefers it, and for any element marked .theme-dark.
+   Slide views keep the light tokens: the landing theme's slide colours are fixed. */
 .theme-dark {
   color-scheme: dark;
   --paper: #2F2F39;
@@ -72,7 +73,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:has(> body.plokka-web-page) {
     color-scheme: dark;
     --paper: #2F2F39;
     --surface: #3B3B46;
