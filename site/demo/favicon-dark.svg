@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="604 6 200 200">
+  <title>plokka</title>
+  <polygon stroke="#F5F5F7" points="554,169.5 692,122 692,480 554,445.8" fill="none" stroke-width="56" stroke-linejoin="round"></polygon>
+  <polygon points="554,169.5 692,122 692,480 554,445.8" fill="#5CD6FF" stroke="#5CD6FF" stroke-width="32" stroke-linejoin="round"></polygon>
+  <path stroke="#F5F5F7" d="M685.6 71.4L685.8 21.2M721.6 80.5L750.7 39.8M741.9 111.6L789.3 95.0" fill="none" stroke-width="18" stroke-linecap="round"></path>
+</svg>
