@@ -112,6 +112,9 @@ main.plokka-web h3 { font-family: var(--font-sans); font-size: 22px; font-weight
 
 /* The eyebrow is written after the slide title in the markup; show it above. */
 .plokka-region > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { order: -1; }
+/* In the editor canvas the blocks sit in a slot after the title. The slot's boxes join the region, so the eyebrow's block wrapper can move above the title. */
+.plokka-region:has(> .plokka-slide-title) > .plokka-region-slot:has(> [data-puck-component] > .plokka-block > .plokka-raw-markdown > .eyebrow) { display: contents; }
+.plokka-region > .plokka-region-slot > [data-puck-component]:has(> .plokka-block > .plokka-raw-markdown > .eyebrow) { order: -1; }
 
 /* .reveal outranks reveal.js's `.reveal a { position: relative }`. The clip keeps the
    link out of sight above a slide in Present, where nothing crops it. */
@@ -140,6 +143,8 @@ main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
   width: 100vw; transform: translateX(-50%);
   border-bottom: var(--stroke) solid var(--ink);
 }
+/* On a slide, 100vw is the width of the frame that shows the slide, not the slide's; the rule spans the header, which spans the slide. */
+.slides [data-plokka-region="header"]::after { left: 0; width: 100%; transform: none; }
 /* In the editor canvas the header and footer HTML sit inside the editor's block wrappers. */
 :is([data-plokka-region="header"], [data-plokka-region="footer"]) > .plokka-region-slot { flex: 1; }
 [data-plokka-region="header"] .plokka-raw-html { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); }
@@ -269,7 +274,8 @@ main.plokka-web .icon { width: 32px; height: 32px; margin-bottom: var(--space-12
 main.plokka-web .plokka-text > p + p { margin-top: var(--space-16); }
 [data-plokka-layout="split"] [data-plokka-region="text"] { gap: var(--space-16); }
 [data-plokka-layout="split"] [data-plokka-region="text"] .plokka-slide-title { margin-bottom: var(--space-10) !important; }
-[data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-block:has(.eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
+[data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-block:has(.eyebrow),
+[data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-region-slot > [data-puck-component]:has(.eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
 :is(main.plokka-web, .reveal) [data-plokka-region="example"] {
   color-scheme: dark;
   --paper: #2F2F39;
@@ -310,6 +316,8 @@ main.plokka-web .plokka-text > p + p { margin-top: var(--space-16); }
 }
 :is(main.plokka-web, .reveal) pre code { display: block; max-height: none; padding: 0; overflow: visible; background: none; font-size: inherit; white-space: pre; }
 :is(main.plokka-web, .reveal) .plokka-code { font-size: inherit; }
+/* Highlighted comments in the dark panels: monokai's comment colour is below 4.5:1 on the panel. */
+:is(main.plokka-web, .reveal) :is([data-plokka-region="example"], [data-plokka-region="code"]) pre code .hljs-comment { color: var(--ink-muted); }
 :is(main.plokka-web, .reveal) [data-plokka-region="example"] pre { padding: var(--space-24); }
 
 /* Get started: a dark panel that holds the page's one primary button, then the footer. */
@@ -374,10 +382,11 @@ main.plokka-web [data-plokka-layout="start"] .plokka-text { font-size: clamp(18p
   main.plokka-web [data-plokka-layout="steps"] .plokka-columns,
   [data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-flow: row !important; }
 }
+/* Page rules only: a slide keeps its layout in a narrow frame. */
 @media (max-width: 720px) {
-  .site-nav a:not(.site-nav__cta) { display: none; }
-  [data-plokka-region="header"] { min-height: 72px; }
-  .logo-name { font-size: 24px; }
+  :where(main.plokka-web) .site-nav a:not(.site-nav__cta) { display: none; }
+  :where(main.plokka-web) [data-plokka-region="header"] { min-height: 72px; }
+  :where(main.plokka-web) .logo-name { font-size: 24px; }
   [data-plokka-layout="hero"] > .plokka-section-body > .plokka-layout { row-gap: var(--space-48) !important; }
   main.plokka-web .plokka-section { padding-block: var(--space-48); }
   main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
@@ -385,13 +394,13 @@ main.plokka-web [data-plokka-layout="start"] .plokka-text { font-size: clamp(18p
   /* Keep the grid (the export switches columns to flex here) so wide code blocks scroll inside their column. */
   main.plokka-web .plokka-section .plokka-columns,
   main.plokka-web [data-plokka-layout="features"] > .plokka-section-body > .plokka-layout > .plokka-rows { display: grid; grid-template-columns: minmax(0, 1fr) !important; grid-auto-flow: row !important; }
-  .window__body { grid-template-columns: minmax(0, 1fr); }
-  .window__side { display: none; }
-  .window__main { padding: var(--space-16); gap: var(--space-16); }
-  .window__cards { gap: var(--space-10); }
-  .window__card { padding: var(--space-10); }
-  .bar { height: 7px; }
-  .window__badge .pk-block--dragging { font-size: 15px; padding: 10px 16px; }
+  :where(main.plokka-web) .window__body { grid-template-columns: minmax(0, 1fr); }
+  :where(main.plokka-web) .window__side { display: none; }
+  :where(main.plokka-web) .window__main { padding: var(--space-16); gap: var(--space-16); }
+  :where(main.plokka-web) .window__cards { gap: var(--space-10); }
+  :where(main.plokka-web) .window__card { padding: var(--space-10); }
+  :where(main.plokka-web) .bar { height: 7px; }
+  :where(main.plokka-web) .window__badge .pk-block--dragging { font-size: 15px; padding: 10px 16px; }
   main.plokka-web pre { font-size: 14px; }
   main.plokka-web [data-plokka-region="code"] pre { font-size: 14px; }
 }
