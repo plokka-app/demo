@@ -65,10 +65,11 @@ main.plokka-web :is(ul, ol) { display: block; padding: 0; list-style: none; text
 main.plokka-web code { font-family: var(--font-mono); font-size: .92em; }
 main.plokka-web :is(.eyebrow, .tag, code, pre) { font-variant-ligatures: none; }
 
-/* reveal.js's link colour rule outranks the design system's button classes. */
-main.plokka-web a:is(.pk-button--primary, .pk-button--danger, .pk-button--warning, .pk-button--success, .pk-button--info) { color: var(--on-sky); }
-main.plokka-web a.pk-button--secondary { color: var(--paper); }
-main.plokka-web a.pk-button--link { color: var(--ink); text-decoration: underline; }
+/* reveal.js's link colour rule outranks the design system's button classes,
+   on the page and in the slide views (editor, Present, presentation export). */
+.reveal a:is(.pk-button--primary, .pk-button--danger, .pk-button--warning, .pk-button--success, .pk-button--info) { color: var(--on-sky); }
+.reveal a.pk-button--secondary { color: var(--paper); }
+.reveal a.pk-button--link { color: var(--ink); text-decoration: underline; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
@@ -112,12 +113,15 @@ main.plokka-web h3 { font-family: var(--font-sans); font-size: 22px; font-weight
 /* The eyebrow is written after the slide title in the markup; show it above. */
 .plokka-region > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { order: -1; }
 
-.skip {
+/* .reveal outranks reveal.js's `.reveal a { position: relative }`. The clip keeps the
+   link out of sight above a slide in Present, where nothing crops it. */
+.reveal .skip {
   position: absolute; left: var(--space-16); top: -100px; z-index: 10;
   padding: var(--space-12) var(--space-16);
   background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm);
 }
-.skip:focus { top: var(--space-16); }
+.reveal .skip:not(:focus) { clip-path: inset(50%); }
+.reveal .skip:focus { top: var(--space-16); }
 
 /* Hero: the header region spans the page with a full-width rule under it. */
 main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
@@ -136,6 +140,9 @@ main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
   width: 100vw; transform: translateX(-50%);
   border-bottom: var(--stroke) solid var(--ink);
 }
+/* In the editor canvas the header HTML sits inside the editor's block wrappers. */
+[data-plokka-region="header"] > .plokka-region-slot { flex: 1; }
+[data-plokka-region="header"] .plokka-raw-html { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); }
 .site-header__logo, .site-footer__logo { display: inline-flex; align-items: center; gap: var(--space-10); text-decoration: none; }
 .logo-mark { display: block; width: 32px; height: 32px; border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); }
 .logo-name { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1; }
