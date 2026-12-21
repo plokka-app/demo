@@ -106,9 +106,9 @@ main.plokka-web h1 { font-size: clamp(60px, 9vw, 104px); line-height: .95; }
 main.plokka-web h2.plokka-slide-title { font-family: var(--font-sans); font-size: 34px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
 /* H3 and lower: heading-sm in the sans family. */
 main.plokka-web h3 { font-family: var(--font-sans); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
-.plokka-web .eyebrow { font-family: var(--font-mono); font-size: 15px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
-.plokka-web .tag { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; }
-.plokka-web .muted { color: var(--ink-muted); }
+.reveal .eyebrow { font-family: var(--font-mono); font-size: 15px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.reveal .tag { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; }
+.reveal .muted { color: var(--ink-muted); }
 
 /* The eyebrow is written after the slide title in the markup; show it above. */
 .plokka-region > .plokka-block:has(> .plokka-raw-markdown > .eyebrow) { order: -1; }
@@ -140,9 +140,10 @@ main.plokka-web [data-plokka-layout="hero"] { padding-top: 0; }
   width: 100vw; transform: translateX(-50%);
   border-bottom: var(--stroke) solid var(--ink);
 }
-/* In the editor canvas the header HTML sits inside the editor's block wrappers. */
-[data-plokka-region="header"] > .plokka-region-slot { flex: 1; }
+/* In the editor canvas the header and footer HTML sit inside the editor's block wrappers. */
+:is([data-plokka-region="header"], [data-plokka-region="footer"]) > .plokka-region-slot { flex: 1; }
 [data-plokka-region="header"] .plokka-raw-html { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); }
+[data-plokka-region="footer"] .plokka-raw-html { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-32); }
 .site-header__logo, .site-footer__logo { display: inline-flex; align-items: center; gap: var(--space-10); text-decoration: none; }
 .logo-mark { display: block; width: 32px; height: 32px; border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); }
 .logo-name { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1; }
@@ -269,7 +270,7 @@ main.plokka-web .plokka-text > p + p { margin-top: var(--space-16); }
 [data-plokka-layout="split"] [data-plokka-region="text"] { gap: var(--space-16); }
 [data-plokka-layout="split"] [data-plokka-region="text"] .plokka-slide-title { margin-bottom: var(--space-10) !important; }
 [data-plokka-layout="split"] [data-plokka-region="text"] > .plokka-block:has(.eyebrow) { margin-bottom: calc(var(--space-10) - var(--space-16)); }
-main.plokka-web [data-plokka-region="example"] {
+:is(main.plokka-web, .reveal) [data-plokka-region="example"] {
   color-scheme: dark;
   --paper: #2F2F39;
   --surface: #3B3B46;
@@ -282,6 +283,9 @@ main.plokka-web [data-plokka-region="example"] {
   --warning-text: #FED071;
   --success-text: #4FD98C;
   --info-text: #C1AAFF;
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-link-color: var(--ink);
   gap: 0;
   color: var(--ink);
   background: var(--paper);
@@ -294,7 +298,7 @@ main.plokka-web [data-plokka-region="example"] {
   border-bottom: var(--stroke) solid var(--line);
   color: var(--ink-muted);
 }
-main.plokka-web pre {
+:is(main.plokka-web, .reveal) pre {
   width: auto;
   margin: 0;
   overflow-x: auto;
@@ -304,14 +308,15 @@ main.plokka-web pre {
   text-align: left;
   box-shadow: none;
 }
-main.plokka-web pre code { display: block; max-height: none; padding: 0; overflow: visible; background: none; font-size: inherit; white-space: pre; }
-main.plokka-web .plokka-code { font-size: inherit; }
-main.plokka-web [data-plokka-region="example"] pre { padding: var(--space-24); }
+:is(main.plokka-web, .reveal) pre code { display: block; max-height: none; padding: 0; overflow: visible; background: none; font-size: inherit; white-space: pre; }
+:is(main.plokka-web, .reveal) .plokka-code { font-size: inherit; }
+:is(main.plokka-web, .reveal) [data-plokka-region="example"] pre { padding: var(--space-24); }
 
 /* Get started: a dark panel that holds the page's one primary button, then the footer. */
 main.plokka-web [data-plokka-layout="start"] { padding-top: 0; padding-bottom: var(--space-48); }
 [data-plokka-layout="start"] > .plokka-section-body > .plokka-layout { row-gap: var(--space-72) !important; }
-[data-plokka-layout="start"] > .plokka-section-body > .plokka-layout > .plokka-columns {
+/* The page wraps each section's layout in .plokka-section-body; a slide does not. */
+:is([data-plokka-layout="start"] > .plokka-section-body, [data-plokka-layout="start"]) > .plokka-layout > .plokka-columns {
   color-scheme: dark;
   --paper: #2F2F39;
   --surface: #3B3B46;
@@ -324,6 +329,9 @@ main.plokka-web [data-plokka-layout="start"] { padding-top: 0; padding-bottom: v
   --warning-text: #FED071;
   --success-text: #4FD98C;
   --info-text: #C1AAFF;
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-link-color: var(--ink);
   padding: clamp(var(--space-32), 5vw, var(--space-72));
   background: var(--paper);
   color: var(--ink);
@@ -331,7 +339,7 @@ main.plokka-web [data-plokka-layout="start"] { padding-top: 0; padding-bottom: v
 }
 [data-plokka-layout="start"] [data-plokka-region="text"] { gap: var(--space-24); align-items: flex-start; }
 main.plokka-web [data-plokka-layout="start"] .plokka-text { font-size: clamp(18px, 1.8vw, 22px) !important; }
-main.plokka-web [data-plokka-region="code"] pre {
+:is(main.plokka-web, .reveal) [data-plokka-region="code"] pre {
   padding: var(--space-24);
   background: var(--surface);
   border-radius: var(--radius-lg);
@@ -343,7 +351,7 @@ main.plokka-web [data-plokka-region="code"] pre {
 }
 
 /* Footer */
-main.plokka-web [data-plokka-region="footer"] {
+:is(main.plokka-web, .reveal) [data-plokka-region="footer"] {
   position: relative;
   flex-direction: row;
   flex-wrap: wrap;
@@ -355,7 +363,7 @@ main.plokka-web [data-plokka-region="footer"] {
 }
 [data-plokka-region="footer"] p { flex: 1; min-width: 220px; }
 [data-plokka-region="footer"] nav { display: flex; gap: var(--space-24); }
-main.plokka-web [data-plokka-region="footer"] a { font-weight: 500; }
+:is(main.plokka-web, .reveal) [data-plokka-region="footer"] a { font-weight: 500; }
 
 /* Narrow screens */
 @media (max-width: 1080px) {
