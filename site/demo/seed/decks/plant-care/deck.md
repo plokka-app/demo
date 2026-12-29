@@ -4,6 +4,7 @@ id: pl4ntc4r
 theme: default
 reveal:
   transition: slide
+  transitionSpeed: default
   controls: true
   progress: true
   slideNumber: true
