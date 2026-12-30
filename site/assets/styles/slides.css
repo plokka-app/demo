@@ -162,8 +162,8 @@
 .reveal.plokka-slides .controls { color: var(--ink); }
 .reveal.plokka-slides .progress { color: var(--sky); background: var(--fill-rest); }
 
-/* The switch sits bottom left, clear of the controls. */
-.reveal-viewport .mode-switch { left: var(--space-16); transform: none; }
+/* The controls sit bottom left and the switch stays centred, as on the web page. reveal.js places the arrows from the right edge of the controls box; the width holds them, 10em plus the left arrow's 10px offset. */
+.reveal.plokka-slides .controls { right: auto; left: var(--space-16); width: calc(10em + 10px); height: 0; }
 
 /* site.css narrows the page below 720px; a slide keeps its 1360px layout and scales. */
 @media (max-width: 720px) {

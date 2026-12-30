@@ -180,7 +180,7 @@ main.plokka-web [data-plokka-layout="hero"] .plokka-text:not([style]) { font-siz
   background: var(--paper);
 }
 .editor__label { letter-spacing: .08em; }
-.editor__stage { display: grid; gap: var(--space-16); padding: var(--space-24); background: var(--paper); }
+.editor__stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--space-16); padding: var(--space-24); background: var(--paper); }
 
 .stage-slide {
   position: relative;
